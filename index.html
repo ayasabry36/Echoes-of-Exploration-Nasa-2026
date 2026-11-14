@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030711">
+
+    <title>Echoes of Exploration | Solar System</title>
+
+    <link rel="stylesheet" href="./css/style.css?v=R11">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/"
+        }
+    }
+    </script>
+
+    <script>
+    // Build marker + watchdog.
+    // If js/main.js or js/config.js is still an OLD cached copy,
+    // window.ECHOES_READY will never be set OR the config build marker
+    // will not match — a warning banner appears after 7 seconds.
+    window.ECHOES_BUILD = "R11";
+    window.echoesWarn = function (messageHtml) {
+        if (document.getElementById("echoes-warn")) return;
+        var w = document.createElement("div");
+        w.id = "echoes-warn";
+        w.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;" +
+            "background:#5c1717;color:#ffe1e1;border:1px solid #a33;font:14px/1.6 system-ui,sans-serif;" +
+            "padding:12px 16px;border-radius:8px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6)";
+        w.dir = "rtl";
+        w.innerHTML = messageHtml +
+            '<div style="opacity:.7;font-size:12px;margin-top:4px;direction:ltr">(click to dismiss)</div>';
+        w.onclick = function () { w.remove(); };
+        document.body.appendChild(w);
+    };
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            var ready = window.ECHOES_READY === true;
+            var configOk = window.ECHOES_CONFIG_BUILD === window.ECHOES_BUILD;
+            if (!ready || !configOk) {
+                window.echoesWarn(
+                    "<b>التحديث غير مكتمل:</b> المتصفح لسه شغال بالملفات القديمة. " +
+                    "استبدل <b>index.html</b> و <b>css/style.css</b> و <b>js/main.js</b> و <b>js/config.js</b> " +
+                    "ثم اعمل تحديث قوي <b>Ctrl + F5</b>." +
+                    '<div style="direction:ltr;opacity:.85;font-size:12px;margin-top:4px">Update incomplete: the browser is still running old cached scripts. Replace index.html + css/style.css + js/main.js + js/config.js, then hard-refresh (Ctrl+F5).</div>'
+                );
+            }
+        }, 7000);
+    });
+    </script>
+</head>
+
+<body>
+
+<div id="app">
+
+    <div id="scene-container"></div>
+
+    <div class="vignette"></div>
+
+    <!-- =================================
+         TOP NAVIGATION
+         ================================= -->
+    <header class="topbar">
+
+        <a href="#" class="brand" id="home-button">
+            <div class="brand-logo">E</div>
+            <div>
+                <strong>ECHOES</strong>
+                <small>OF EXPLORATION</small>
+            </div>
+        </a>
+
+        <div class="top-center">
+            <span class="status-dot"></span>
+            DEEP SPACE EXPLORER
+            <span class="separator">/</span>
+            SOL SYSTEM
+        </div>
+
+        <div class="top-right">
+            <button id="help-button" class="help-button">?</button>
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         INTRO (calm orbit)
+         ================================= -->
+    <section class="intro" id="intro">
+
+        <div class="eyebrow">
+            <span></span>
+            A SPACE EXPLORATION EXPERIENCE
+        </div>
+
+        <h1>
+            Echoes of<br>
+            <em>exploration.</em>
+        </h1>
+
+        <p>
+            Four worlds. Countless missions.
+            Step into the cosmic archive of human and robotic exploration.
+        </p>
+
+        <button class="primary-button" id="begin-button">
+            BEGIN EXPLORATION <span>↗</span>
+        </button>
+
+        <div class="intro-hint">
+            DRAG TO ORBIT · SCROLL TO ZOOM · SELECT A WORLD
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         VEHICLE GALLERY BUTTON (R7/R9/R11)
+         Starts DOCKED next to RESET VIEW (bottom-right, plain control)
+         on the HOME screen.
+         js/main.js moves it top-left — blue, as wide as the mission
+         clock box — once BEGIN EXPLORATION is used, R9 stacks the
+         RESET VIEW / ORBITS / LABELS buttons in a column under it, and
+         R11 HIDES the gallery button plus the whole column inside the
+         vehicle experience (equipment on the Moon / Mars surface) —
+         nothing floats over the equipment there. The previous layout is
+         restored on exit.
+         ================================= -->
+    <button class="gallery-button hidden" id="gallery-button" title="Browse the vehicle gallery">
+        ✦ <span>GALLERY</span>
+    </button>
+
+    <!-- =================================
+         SCENE LABEL
+         ================================= -->
+    <div class="scene-label" id="scene-label">
+        SOLAR SYSTEM OVERVIEW
+    </div>
+
+
+    <!-- =================================
+         HUD OVERLAY (game feel)
+         ================================= -->
+    <div class="hud" id="hud">
+
+        <!-- TOP LEFT — mission clock -->
+        <div class="hud-block hud-top-left">
+            <div class="hud-label">MISSION ELAPSED</div>
+            <div class="hud-value" id="hud-clock">T+ 57 YEARS</div>
+            <div class="hud-sub" id="hud-clock-sub">SINCE FIRST LUNAR LANDING</div>
+        </div>
+
+        <!-- (R8: the FOCUS COORDINATES box was removed — it had no use.) -->
+
+        <!-- BOTTOM — velocity / altitude bar -->
+        <div class="hud-block hud-bottom">
+            <div class="hud-meter">
+                <span>VELOCITY</span>
+                <div class="meter-bar">
+                    <div class="meter-fill" id="hud-velocity"></div>
+                </div>
+                <b id="hud-velocity-num">0 km/s</b>
+            </div>
+            <div class="hud-meter">
+                <span>ALTITUDE</span>
+                <div class="meter-bar">
+                    <div class="meter-fill alt" id="hud-altitude"></div>
+                </div>
+                <b id="hud-altitude-num">∞ km</b>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         PLANET INFORMATION PANEL
+         ================================= -->
+    <aside class="planet-panel hidden" id="planet-panel">
+
+        <button class="panel-close" id="panel-close">×</button>
+
+        <div class="panel-kicker" id="panel-kicker">
+            CELESTIAL BODY / 01
+        </div>
+
+        <h2 id="panel-title">Earth</h2>
+
+        <p class="panel-subtitle" id="panel-subtitle">
+            Our home world
+        </p>
+
+        <div class="panel-line"></div>
+
+        <p class="panel-description" id="panel-description"></p>
+
+        <div class="data-grid">
+            <div>
+                <span>TYPE</span>
+                <strong id="panel-type">Planet</strong>
+            </div>
+            <div>
+                <span>OBJECT</span>
+                <strong id="panel-number">01 / 04</strong>
+            </div>
+        </div>
+
+        <div class="data-grid" id="panel-vehicle-grid">
+            <div>
+                <span>VEHICLES</span>
+                <strong id="panel-vehicle-count">0</strong>
+            </div>
+            <div>
+                <span>SURFACE</span>
+                <strong id="panel-surface-status">Available</strong>
+            </div>
+        </div>
+
+        <button class="primary-button panel-explore" id="surface-button">
+            EXPLORE SURFACE <span>↗</span>
+        </button>
+
+        <!-- R6: on the Moon / Mars this BLUE button replaces EXPLORE
+             SURFACE — it hides/shows the glowing vehicle markers around
+             the planet without leaving orbit. -->
+        <button class="primary-button panel-explore" id="markers-button" hidden>
+            HIDE MARKERS <span>◉</span>
+        </button>
+
+        <button class="secondary-button" id="focus-button">
+            FOCUS OBJECT
+        </button>
+
+        <div class="panel-footnote">
+            LOCAL 3D MODEL
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         VEHICLE PANEL
+         ================================= -->
+    <aside class="vehicle-panel hidden" id="vehicle-panel">
+
+        <button class="panel-close" id="vehicle-close">×</button>
+
+        <div class="vehicle-kicker">
+            <span class="vehicle-status-dot" id="vehicle-status-dot"></span>
+            <span id="vehicle-kicker-text">MARS · ROVER</span>
+        </div>
+
+        <h2 id="vehicle-title">Curiosity Rover</h2>
+
+        <p class="panel-subtitle" id="vehicle-site">
+            Gale Crater · 4.59° S, 137.44° E
+        </p>
+
+        <div class="panel-line"></div>
+
+        <!-- Mission imagery: vehicle photo + landing site photo.
+             Both figures start hidden; js/main.js reveals them only after
+             an image actually loads (so broken-image icons / alt text
+             can never appear). -->
+        <div class="vehicle-media" id="vehicle-media" hidden>
+
+            <figure class="media-figure" id="media-vehicle" hidden>
+                <img id="vehicle-image" alt="Vehicle photo">
+                <figcaption>VEHICLE</figcaption>
+            </figure>
+
+            <figure class="media-figure" id="media-landing" hidden>
+                <img id="landing-image" alt="Landing site photo">
+                <figcaption>LANDING SITE</figcaption>
+            </figure>
+
+        </div>
+
+        <p class="panel-description" id="vehicle-description"></p>
+
+        <div class="data-grid vehicle-grid">
+
+            <div>
+                <span>AGENCY</span>
+                <strong id="vehicle-agency">NASA / JPL</strong>
+            </div>
+            <div>
+                <span>LAUNCH</span>
+                <strong id="vehicle-launch">2011</strong>
+            </div>
+            <div>
+                <span>LANDED</span>
+                <strong id="vehicle-landing">2012</strong>
+            </div>
+            <div>
+                <span>STATUS</span>
+                <strong id="vehicle-status">Active</strong>
+            </div>
+
+        </div>
+
+        <!-- live data block -->
+        <div class="live-block">
+            <div class="live-row">
+                <span class="live-label" id="live-label-1">SOL DAY</span>
+                <strong class="live-value" id="live-sol">4400</strong>
+            </div>
+            <div class="live-row">
+                <span class="live-label" id="live-label-2">DISTANCE</span>
+                <strong class="live-value" id="live-distance">32.1 km</strong>
+            </div>
+            <div class="live-row">
+                <span class="live-label">SURFACE TEMP</span>
+                <strong class="live-value" id="live-temp">-60 °C</strong>
+            </div>
+        </div>
+
+        <!-- (R4: the "► PLAY AMBIENT" button was removed — Echo's
+             narration is the voice of the vehicle experience now.) -->
+
+        <button class="secondary-button" id="vehicle-exit">
+            ← BACK TO ORBIT
+        </button>
+
+        <div class="panel-footnote">
+            REAL 3D MODEL · LANDING SITE
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         BOTTOM CONTROLS
+         (R9: on the HOME screen these stay a horizontal row with the
+          docked GALLERY button; after BEGIN EXPLORATION js/main.js adds
+          body.exploring and css/style.css stacks RESET VIEW / ORBITS /
+          LABELS in a column under the floating GALLERY button — same
+          size and colors. R11: inside the vehicle experience the whole
+          column is HIDDEN, then the previous layout is restored.)
+         ================================= -->
+    <div class="bottom-left">
+
+        <div class="control-hint">
+            <kbd>DRAG</kbd> ORBIT
+            <kbd>SCROLL</kbd> ZOOM
+            <kbd>RIGHT DRAG</kbd> PAN
+        </div>
+
+        <div class="coordinates" id="view-status">
+            VIEW MODE <b>·</b> SOLAR SYSTEM
+        </div>
+
+    </div>
+
+
+    <div class="bottom-right">
+
+        <button class="small-control" id="reset-view">
+            ⌖ <span>RESET VIEW</span>
+        </button>
+
+        <button class="small-control" id="toggle-orbits">
+            ◎ <span>ORBITS</span>
+        </button>
+
+        <button class="small-control" id="toggle-labels">
+            ⊙ <span>LABELS</span>
+        </button>
+
+    </div>
+
+
+    <!-- =================================
+         FIRST PERSON MODE (kept for Sun/Earth)
+         ================================= -->
+    <div class="surface-overlay hidden" id="surface-overlay">
+
+        <div class="surface-top">
+            <span class="surface-dot"></span>
+            <span id="surface-name">SURFACE EXPLORATION</span>
+            <span class="separator">/</span>
+            FIRST PERSON
+        </div>
+
+        <div class="crosshair">
+            <span></span>
+        </div>
+
+        <div class="surface-bottom">
+
+            <div>
+                <strong>W A S D</strong>
+                <span>MOVE</span>
+            </div>
+            <div>
+                <strong>MOUSE</strong>
+                <span>LOOK AROUND</span>
+            </div>
+            <button id="exit-surface" class="exit-button">
+                EXIT SURFACE
+            </button>
+        </div>
+
+        <div class="surface-start" id="surface-start">
+
+            <div class="surface-start-card">
+
+                <div class="eyebrow">FIELD EXPLORATION</div>
+
+                <h2 id="surface-start-title">
+                    Ready to explore?
+                </h2>
+
+                <p>
+                    Enter first-person mode.
+                    Use WASD to move and your mouse to look around.
+                </p>
+
+                <button class="primary-button" id="enter-surface">
+                    ENTER SURFACE <span>↗</span>
+                </button>
+
+                <small>Press ESC to return.</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         DOTS LABELS (rendered by JS)
+         ================================= -->
+    <div class="labels-layer" id="labels-layer"></div>
+
+
+    <!-- =================================
+         VEHICLE GALLERY (R5)
+         < vehicle > — browse the whole fleet floating in space,
+         MARS / MOON tabs, click a vehicle to visit its landing site.
+         ================================= -->
+    <div class="gallery hidden" id="gallery">
+
+        <button class="gallery-close" id="gallery-close" title="Close gallery">×</button>
+
+        <div class="gallery-tabs" id="gallery-tabs">
+            <button type="button" data-tab="mars" class="active">MARS</button>
+            <button type="button" data-tab="moon">MOON</button>
+        </div>
+
+        <button class="gallery-arrow left" id="gallery-prev" title="Previous vehicle">‹</button>
+        <button class="gallery-arrow right" id="gallery-next" title="Next vehicle">›</button>
+
+        <div class="gallery-info">
+            <div class="gallery-name" id="gallery-name">—</div>
+            <div class="gallery-count" id="gallery-count">—</div>
+        </div>
+
+    </div>
+
+    <!-- =================================
+         LOADING SCREEN
+         ================================= -->
+    <div class="loading-screen" id="loading-screen">
+
+        <div class="loader-orbit">
+            <span></span>
+        </div>
+
+        <h3>INITIALIZING EXPLORATION</h3>
+
+        <p id="loading-message">
+            Preparing the solar system...
+        </p>
+
+        <div class="loading-track">
+            <div id="loading-progress"></div>
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         HELP MODAL
+         ================================= -->
+    <div class="help-modal hidden" id="help-modal">
+
+        <div class="help-card">
+
+            <button class="panel-close" id="help-close">×</button>
+
+            <div class="eyebrow">FLIGHT MANUAL</div>
+
+            <h2>Navigation Controls</h2>
+
+            <div class="help-row">
+                <kbd>LEFT DRAG</kbd>
+                <span>Orbit around the scene</span>
+            </div>
+            <div class="help-row">
+                <kbd>SCROLL</kbd>
+                <span>Zoom in and out</span>
+            </div>
+            <div class="help-row">
+                <kbd>RIGHT DRAG</kbd>
+                <span>Move the camera</span>
+            </div>
+            <div class="help-row">
+                <kbd>CLICK</kbd>
+                <span>Select a celestial body</span>
+            </div>
+            <div class="help-row">
+                <kbd>DOT CLICK</kbd>
+                <span>Fly to a landed vehicle</span>
+            </div>
+            <div class="help-row">
+                <kbd>Q E / Z C</kbd>
+                <span>Rotate a vehicle — fix a tipped pose</span>
+            </div>
+            <div class="help-row">
+                <kbd>R</kbd>
+                <span>Reset the vehicle pose</span>
+            </div>
+            <div class="help-row">
+                <kbd>‹ ›</kbd>
+                <span>Browse vehicles in the gallery</span>
+            </div>
+            <div class="help-row">
+                <kbd>W A S D</kbd>
+                <span>Move on the surface (FP mode)</span>
+            </div>
+            <div class="help-row">
+                <kbd>MOUSE</kbd>
+                <span>Look around (FP mode)</span>
+            </div>
+            <div class="help-row">
+                <kbd>ESC</kbd>
+                <span>Exit surface / vehicle mode</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="toast" id="toast"></div>
+
+</div>
+
+<script type="module" src="./js/main.js?v=R11"></script>
+
+</body>
+</html>

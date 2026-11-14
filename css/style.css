@@ -1,0 +1,1875 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #030711;
+    color: #eaf3ff;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+button {
+    font-family: inherit;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#scene-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(2, 6, 16, .35) 100%
+        );
+}
+
+/* =================================
+   TOP BAR
+   ================================= */
+
+.topbar {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 76px;
+    padding: 0 4.2%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(158,190,230,.10);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(3,8,19,.75),
+            transparent
+        );
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #68cfff;
+    color: #8bdcff;
+    font-family: Orbitron, sans-serif;
+    font-size: 18px;
+    box-shadow: 0 0 20px #3bbcff22;
+}
+
+.brand strong,
+.brand small {
+    display: block;
+    letter-spacing: 2px;
+}
+
+.brand strong {
+    font-family: Orbitron, sans-serif;
+    font-size: 13px;
+}
+
+.brand small {
+    font-size: 8px;
+    color: #8195b1;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+.top-center {
+    font-family: Orbitron, sans-serif;
+    font-size: 9px;
+    color: #8fa3bf;
+    letter-spacing: 1.5px;
+}
+
+.status-dot,
+.surface-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #63d9ff;
+    box-shadow: 0 0 12px #63d9ff;
+    margin-right: 8px;
+}
+
+.separator {
+    padding: 0 10px;
+    color: #4b6684;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.help-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #9cb6d533;
+    border-radius: 50%;
+    background: #0a1425aa;
+    color: #a9c6e8;
+    cursor: pointer;
+}
+
+/* (R8: the .icon-toggle SOUND OFF/ON button styles were removed with
+   the button itself.) */
+
+/* =================================
+   INTRO
+   ================================= */
+
+.intro {
+    position: absolute;
+    z-index: 3;
+
+    left: 8.3%;
+    top: 33%;   /* R6: sits clear under the top-left gallery button */
+
+    max-width: 460px;
+
+    transition: opacity .6s, transform .6s;
+}
+
+.intro.dismissed {
+    opacity: 0;
+    transform: translateY(-18px);
+    pointer-events: none;
+}
+
+.eyebrow {
+    font-family: Orbitron, sans-serif;
+    font-size: 9px;
+    color: #8eb1ce;
+    letter-spacing: 2.2px;
+}
+
+.eyebrow span {
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: #69d5ff;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.intro h1 {
+    font-family: Orbitron, sans-serif;
+    font-weight: 500;
+
+    font-size: clamp(38px, 5.3vw, 70px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+
+    margin: 20px 0 15px;
+
+    color: #f3f8ff;
+    text-shadow: 0 5px 35px #0008;
+}
+
+.intro h1 em {
+    font-style: normal;
+    color: #75d9ff;
+}
+
+.intro p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #a2b4cc;
+    max-width: 340px;
+    margin-bottom: 28px;
+}
+
+/* =================================
+   BUTTONS
+   ================================= */
+
+.primary-button {
+    padding: 15px 19px;
+    border: 0;
+    background:
+        linear-gradient(110deg, #74d9ff, #4b9edc);
+    color: #03101d;
+    font-family: Orbitron, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 7px 28px #48bfff26;
+    transition: .25s;
+}
+
+.primary-button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 35px #48bfff50;
+}
+
+.primary-button span {
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+.secondary-button {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #7cbce044;
+    background: #0a1b2d;
+    color: #a8c6df;
+    font-family: Orbitron, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+.secondary-button:hover {
+    border-color: #71d5ff;
+    color: white;
+}
+
+.intro-hint {
+    margin-top: 31px;
+    color: #6e829e;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   VEHICLE GALLERY BUTTON (R7)
+   EXPLORATION state: floats top-left under the mission-clock box —
+   BLUE, and exactly as wide as that box (JS copies the width).
+   On the HOME screen the button is docked next to RESET VIEW as a
+   plain .small-control instead (.gallery-button.docked below).
+   ================================= */
+
+.gallery-button {
+    position: absolute;
+    z-index: 5;
+    top: 212px;
+    left: 4.2%;
+    text-align: center;
+
+    padding: 13px 20px;
+    border: 1px solid rgba(125, 200, 255, .55);
+    background:
+        linear-gradient(150deg, rgba(10, 32, 56, .88), rgba(5, 15, 30, .88));
+    color: #bfe3ff;
+    font-family: Orbitron, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 22px rgba(80, 170, 255, .25),
+        inset 0 0 16px rgba(110, 190, 255, .12);
+    text-shadow: 0 0 12px rgba(140, 200, 255, .55);
+    transition: .25s;
+    animation: galleryGlow 2.8s ease-in-out infinite;
+}
+
+.gallery-button:hover {
+    border-color: #8ed0ff;
+    color: #f2faff;
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 34px rgba(90, 175, 255, .45),
+        inset 0 0 20px rgba(110, 190, 255, .2);
+}
+
+@keyframes galleryGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 18px rgba(80, 170, 255, .20),
+            inset 0 0 14px rgba(110, 190, 255, .10);
+    }
+    50% {
+        box-shadow:
+            0 0 30px rgba(90, 180, 255, .42),
+            inset 0 0 20px rgba(110, 190, 255, .18);
+    }
+}
+
+/* R7/R9 — HOME state: the gallery button docks INSIDE the bottom-right
+   control row and reads exactly like a plain .small-control, so the
+   home screen keeps its original look. */
+.gallery-button.docked {
+    position: static;
+    animation: none;
+    padding: 9px 11px;
+    border: 1px solid #8eb5d32d;
+    background: #071323c9;
+    color: #9db9d6;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-shadow: none;
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+}
+
+.gallery-button.docked:hover {
+    border-color: #71d5ff88;
+    color: #d9f4ff;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =================================
+   SCENE LABEL
+   ================================= */
+
+.scene-label {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 16%;
+    transform: translateX(-50%);
+    color: #92a8c4;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* =================================
+   HUD OVERLAY (game feel)
+   ================================= */
+
+.hud {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+.hud.visible {
+    opacity: 1;
+}
+
+.hud-block {
+    position: absolute;
+    padding: 11px 14px;
+    background: rgba(5,12,25,.55);
+    border: 1px solid rgba(120,200,235,.18);
+    backdrop-filter: blur(8px);
+    color: #c8e1f5;
+}
+
+.hud-top-left {
+    top: 96px;
+    left: 4.2%;
+}
+
+/* (R8: the .hud-top-right FOCUS COORDINATES box was removed —
+   only the mission clock remains at the top.) */
+
+.hud-bottom {
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    padding: 10px 16px;
+}
+
+.hud-label {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.8px;
+    color: #5e84a3;
+    margin-bottom: 5px;
+}
+
+.hud-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    color: #d6f1ff;
+    letter-spacing: 1px;
+}
+
+.hud-sub {
+    font-family: Orbitron, sans-serif;
+    font-size: 6.5px;
+    letter-spacing: 1.5px;
+    color: #4c6e8c;
+    margin-top: 3px;
+}
+
+.hud-meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hud-meter span {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    color: #5e84a3;
+    min-width: 60px;
+}
+
+.hud-meter b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #b6dcff;
+    min-width: 80px;
+}
+
+.meter-bar {
+    width: 100px;
+    height: 4px;
+    background: #0a1a30;
+    border: 1px solid #1a2d48;
+    overflow: hidden;
+}
+
+.meter-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6bd5ff, #8bdcff);
+    box-shadow: 0 0 10px #6bd5ff;
+    transition: width .15s linear;
+}
+
+.meter-fill.alt {
+    background: linear-gradient(90deg, #ff9d4d, #ffb86b);
+    box-shadow: 0 0 10px #ffb86b;
+}
+
+/* =================================
+   PLANET PANEL
+   ================================= */
+
+.planet-panel,
+.vehicle-panel {
+    position: absolute;
+    z-index: 6;
+
+    right: 4.2%;
+    top: 50%;
+
+    transform: translateY(-43%);
+
+    width: min(330px, 31vw);
+
+    padding: 29px 27px 23px;
+
+    background:
+        linear-gradient(145deg, rgba(8,20,37,.95), rgba(5,12,25,.91));
+
+    border: 1px solid rgba(121,190,231,.25);
+
+    box-shadow: 0 18px 70px #0008;
+
+    backdrop-filter: blur(18px);
+
+    animation: panelIn .35s ease;
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translate(15px, -43%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, -43%);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.panel-close {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    border: 0;
+    background: transparent;
+    color: #829bb8;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.panel-kicker {
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    color: #65cfff;
+    letter-spacing: 1.8px;
+}
+
+.planet-panel h2,
+.vehicle-panel h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 15px 0 5px;
+    color: #f0f7ff;
+}
+
+.panel-subtitle {
+    font-size: 11px;
+    color: #8fa6c2;
+    margin: 0;
+}
+
+.panel-line {
+    height: 1px;
+    background: linear-gradient(90deg, #6bd5ff77, transparent);
+    margin: 18px 0;
+}
+
+.panel-description {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #b0c1d5;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.data-grid div {
+    padding: 9px 11px;
+    background: #10243a77;
+    border: 1px solid #7bbce01b;
+}
+
+.data-grid span,
+.data-grid strong {
+    display: block;
+}
+
+.data-grid span {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    color: #6685a5;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.data-grid strong {
+    font-family: Orbitron, sans-serif;
+    font-size: 10px;
+    color: #d8eaff;
+}
+
+.panel-explore {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+/* R6: the hidden attribute must always win — the panel swaps
+   EXPLORE SURFACE ↔ HIDE MARKERS by toggling it. */
+.panel-explore[hidden] {
+    display: none !important;
+}
+
+.panel-footnote {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    color: #536e8c;
+    margin-top: 16px;
+    text-align: right;
+    letter-spacing: 1.5px;
+}
+
+/* =================================
+   VEHICLE PANEL
+   ================================= */
+
+.vehicle-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    color: #65cfff;
+    letter-spacing: 1.8px;
+}
+
+.vehicle-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7af0b7;
+    box-shadow: 0 0 10px #7af0b7;
+}
+
+.vehicle-status-dot.ended {
+    background: #ff9d4d;
+    box-shadow: 0 0 10px #ff9d4d;
+}
+
+.vehicle-grid {
+    margin-top: 0;
+}
+
+.live-block {
+    margin-top: 8px;
+    padding: 12px 14px;
+    background: #08182c;
+    border: 1px solid #2a4665;
+}
+
+.live-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.live-row + .live-row {
+    border-top: 1px solid #1a2c44;
+}
+
+.live-label {
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #6c8caf;
+}
+
+.live-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #cdeeff;
+}
+
+.audio-button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid #7cbce044;
+    background: #0a1b2d;
+
+    color: #a8c6df;
+    font-family: Orbitron, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+
+    cursor: pointer;
+    transition: .25s;
+}
+
+.audio-button:hover {
+    border-color: #71d5ff;
+    color: white;
+}
+
+.audio-button.playing {
+    border-color: #7af0b7;
+    color: #7af0b7;
+    background: #0c2a26;
+}
+
+.audio-icon {
+    font-size: 12px;
+    width: 16px;
+    text-align: center;
+}
+
+.audio-button.playing .audio-icon {
+    animation: pulse 1.5s ease infinite;
+}
+
+/* (R4: the "► PLAY AMBIENT" button was removed — its styles retire
+   with it. The pulse keyframes below stay harmless.) */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* =================================
+   VEHICLE MEDIA — mission photos (R4)
+   Stacked vertically, FULL panel width and taller so the
+   details actually read. Click a photo → fullscreen lightbox.
+   ================================= */
+
+.vehicle-media {
+    display: grid;
+    /* one photo per row — each takes the full panel width; if one
+       fails to load and hides itself the other still owns the column. */
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 14px 0 16px;
+}
+
+/* The hidden attribute must always win over the grid/flex display
+   above: figures stay hidden until an image REALLY loads, so broken
+   images / alt text can never appear (even with old cached JS). */
+.vehicle-media[hidden],
+.media-figure[hidden] {
+    display: none !important;
+}
+
+.media-figure {
+    position: relative;
+    margin: 0;
+    padding: 4px;
+    background: #0a1a2c;
+    border: 1px solid #2a4665;
+    overflow: hidden;
+}
+
+.media-figure img {
+    display: block;
+    width: 100%;
+    /* Taller than before (was 4/3) — photos read big and clear. */
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #071322;
+    filter: saturate(.95);
+    cursor: zoom-in;
+    transition: transform .45s ease, filter .45s ease;
+}
+
+.media-figure:hover img {
+    transform: scale(1.05);
+    filter: saturate(1.1) brightness(1.06);
+}
+
+/* The vehicle panel gets a touch more width so the stacked
+   photos have real room to show their details. */
+.vehicle-panel {
+    width: min(364px, 34vw);
+}
+
+.media-figure figcaption {
+    font-family: Orbitron, sans-serif;
+    font-size: 6.5px;
+    letter-spacing: 1.6px;
+    color: #6f8fb0;
+    text-align: center;
+    padding: 6px 0 3px;
+}
+
+/* HUD-style corner accent on each photo */
+.media-figure::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 9px;
+    height: 9px;
+    border-top: 1px solid #6bd5ff66;
+    border-right: 1px solid #6bd5ff66;
+    pointer-events: none;
+}
+
+/* Panels can grow taller than the viewport (photos + data), so let
+   them scroll with a slim scrollbar instead of overflowing. */
+.planet-panel,
+.vehicle-panel {
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #24405c transparent;
+}
+
+.planet-panel::-webkit-scrollbar,
+.vehicle-panel::-webkit-scrollbar {
+    width: 4px;
+}
+
+.planet-panel::-webkit-scrollbar-thumb,
+.vehicle-panel::-webkit-scrollbar-thumb {
+    background: #24405c;
+    border-radius: 2px;
+}
+
+.planet-panel::-webkit-scrollbar-track,
+.vehicle-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =================================
+   IMAGE LIGHTBOX (R4) — click any mission photo
+   ================================= */
+
+.img-lightbox {
+    position: fixed;
+    z-index: 90;
+    inset: 0;
+    background: rgba(2, 6, 14, .92);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+    cursor: zoom-out;
+}
+
+.img-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.img-lightbox img {
+    max-width: 92vw;
+    max-height: 90vh;
+    border: 1px solid #2a4665;
+    box-shadow: 0 30px 90px #000c;
+}
+/* =================================
+   ECHO — BEACON-77 · FLOATING STORYTELLER (R6)
+   Lives UPPER-left over the vehicle experience: the whole widget is
+   raised so Echo floats clearly ABOVE the terrain, never standing in
+   it. The three-line speech bubble hovers above her head; the
+   character renders in its own transparent WebGL canvas and FACES
+   THE VIEWER while narrating.
+   ================================= */
+
+.echo-widget {
+    position: absolute;
+    z-index: 9;
+    left: 4.2%;
+    top: 118px;               /* R7: Echo sits a bit lower on screen */
+    bottom: auto;
+    transform: none;
+    width: 300px;             /* R7: bigger widget = bigger Echo */
+
+    display: flex;
+    flex-direction: column;
+    gap: 46px;                /* R8: real air between bubble and Echo —
+                                 no more bubble-tail brushing her antenna */
+
+    pointer-events: none;
+    animation: echoIn .5s ease;
+}
+
+@keyframes echoIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.echo-bubble {
+    pointer-events: auto;
+    position: relative;
+    padding: 10px 12px 11px;
+
+    background: linear-gradient(145deg, rgba(28,16,9,.93), rgba(12,8,5,.9));
+    border: 1px solid rgba(255,150,70,.42);
+    box-shadow: 0 14px 44px #000a;
+    backdrop-filter: blur(12px);
+}
+
+/* speech-bubble tail pointing down at the character */
+.echo-bubble::after {
+    content: "";
+    position: absolute;
+    left: 30px;
+    bottom: -6px;
+    width: 11px;
+    height: 11px;
+    background: rgba(15,9,6,.95);
+    border-right: 1px solid rgba(255,150,70,.42);
+    border-bottom: 1px solid rgba(255,150,70,.42);
+    transform: rotate(45deg);
+}
+
+.echo-bubble-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.6px;
+    color: #ffb27c;
+}
+
+.echo-bubble-head em {
+    font-style: normal;
+    font-size: 6.5px;
+    letter-spacing: 1.1px;
+    color: #8b9db4;
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* R6: a THREE-LINE window — lines rise one by one as she talks. */
+.echo-caption {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #f2e3d5;
+    height: 63px;                  /* exactly three rendered lines */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 26%);
+}
+
+.echo-caption::-webkit-scrollbar { display: none; }
+
+.echo-caption .line {
+    display: block;
+    padding-bottom: 5px;
+    transition: color .35s ease, text-shadow .35s ease, opacity .35s ease;
+}
+
+.echo-caption .line.active {
+    color: #ffe7cf;
+    text-shadow: 0 0 14px rgba(255,150,70,.30);
+}
+
+.echo-caption .line.past {
+    color: rgba(242,227,213,.34);
+}
+
+.echo-stage {
+    pointer-events: auto;
+    position: relative;
+    height: 292px;            /* R7: taller stage for the bigger Echo */
+}
+
+.echo-stage-inner {
+    position: absolute;
+    inset: 0;
+}
+
+.echo-stage canvas {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);   /* R7: keep her centered in the wider widget */
+    display: block;
+}
+
+/* R5: she floats ABOVE the background now — no ground glow welding her
+   to the terrain; a soft drop shadow keeps her lifted off the scene. */
+.echo-stage canvas {
+    filter: drop-shadow(0 18px 16px rgba(0, 0, 0, .5));
+}
+
+/* R7: the mute / replay row is CENTERED under the speech bubble —
+   not glued to the left edge — with a comfortable gap between buttons. */
+.echo-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.echo-controls button {
+    border: 1px solid rgba(255,150,70,.35);
+    background: rgba(16,9,6,.85);
+    color: #ffc49a;
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    padding: 8px 10px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: .2s;
+}
+
+.echo-controls button:hover {
+    border-color: #ff9d4d;
+    color: #fff;
+}
+
+.echo-controls button.muted {
+    color: #ff8f6b;
+    border-color: rgba(255,110,60,.55);
+}
+
+/* While muted, the bubble dims a touch to signal silent mode. */
+.echo-widget.is-muted .echo-bubble-head span { color: #b98a6d; }
+
+/* Short screens: keep the widget clear of the HUD. */
+@media(max-height: 780px) {
+    .echo-stage { height: 240px; }
+    .echo-widget { gap: 36px; }
+}
+
+/* =================================
+   ECHO MOON THEME (R5) — silver × blue
+   While Echo narrates a Moon vehicle the whole widget cools down:
+   silvery panel, blue borders, blue glow — no more orange on grey.
+   ================================= */
+
+.echo-widget.moon-theme .echo-bubble {
+    background: linear-gradient(145deg, rgba(9,17,31,.93), rgba(5,10,19,.9));
+    border-color: rgba(150,205,255,.42);
+}
+
+.echo-widget.moon-theme .echo-bubble::after {
+    background: rgba(7,13,24,.95);
+    border-right-color: rgba(150,205,255,.42);
+    border-bottom-color: rgba(150,205,255,.42);
+}
+
+.echo-widget.moon-theme .echo-bubble-head span { color: #a8d8ff; }
+
+.echo-widget.moon-theme .echo-caption .line.active {
+    color: #e4f2ff;
+    text-shadow: 0 0 14px rgba(130,190,255,.32);
+}
+
+.echo-widget.moon-theme .echo-caption .line.past {
+    color: rgba(220,235,250,.32);
+}
+
+.echo-widget.moon-theme .echo-controls button {
+    border-color: rgba(150,205,255,.35);
+    background: rgba(7,13,24,.85);
+    color: #b9d7f2;
+}
+
+.echo-widget.moon-theme .echo-controls button:hover {
+    border-color: #7cc4ff;
+    color: #fff;
+}
+
+.echo-widget.moon-theme .echo-controls button.muted {
+    color: #7fb2e8;
+    border-color: rgba(110,170,255,.55);
+}
+
+.echo-widget.moon-theme.is-muted .echo-bubble-head span { color: #6f93b8; }
+
+/* =================================
+   VEHICLE GALLERY (R5/R6/R7)
+   < vehicle > — full-screen star-space browser for the fleet.
+   R7: visible stars (still far), no spotlight, bigger models.
+   ================================= */
+
+.gallery {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+}
+
+.gallery.open { opacity: 1; }
+
+.gallery.open .gallery-close,
+.gallery.open .gallery-tabs button,
+.gallery.open .gallery-arrow {
+    pointer-events: auto;
+}
+
+/* The full-screen WebGL canvas inside the gallery modal — clickable
+   while open (click the floating model to visit its landing site). */
+.gallery-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.gallery.open .gallery-canvas {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.gallery-close {
+    position: absolute;
+    top: 96px;
+    right: 4.2%;
+    border: 0;
+    background: transparent;
+    color: #829bb8;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.gallery-close:hover { color: #fff; }
+
+.gallery-tabs {
+    position: absolute;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    border: 1px solid rgba(150,205,255,.30);
+    background: #071323c9;
+    backdrop-filter: blur(10px);
+}
+
+.gallery-tabs button {
+    padding: 10px 28px;
+    border: 0;
+    background: transparent;
+    color: #8fa6c2;
+    font-family: Orbitron, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.gallery-tabs button + button {
+    border-left: 1px solid rgba(150,205,255,.18);
+}
+
+.gallery-tabs button.active {
+    background: rgba(116,217,255,.14);
+    color: #d9f2ff;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #8eb5d34d;
+    background: #07132399;
+    color: #bfe0ff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: .2s;
+}
+
+.gallery-arrow:hover {
+    border-color: #71d5ff;
+    color: #fff;
+}
+
+.gallery-arrow.left  { left: 4.2%; }
+.gallery-arrow.right { right: 4.2%; }
+
+/* R6: the vehicle's name — the ONLY caption under the model. */
+.gallery-info {
+    position: absolute;
+    left: 50%;
+    bottom: 9.5%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.gallery-name {
+    font-family: Orbitron, sans-serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #eef7ff;
+    text-shadow: 0 4px 24px #0009;
+}
+
+.gallery-count {
+    margin-top: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    color: #6bd5ff;
+    opacity: .85;
+}
+
+/* =================================
+   BOTTOM CONTROLS
+   ================================= */
+
+.bottom-left {
+    position: absolute;
+    z-index: 4;
+    left: 4.2%;
+    bottom: 27px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.control-hint {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    color: #8297b3;
+}
+
+.control-hint kbd,
+.help-row kbd {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    color: #c8eaff;
+    border: 1px solid #7aaedb44;
+    padding: 4px 6px;
+    margin-right: 5px;
+    background: #0c1a2a88;
+}
+
+.coordinates {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    color: #506984;
+    letter-spacing: 1.3px;
+}
+
+.coordinates b {
+    color: #69d4ff;
+    padding: 0 4px;
+}
+
+.bottom-right {
+    position: absolute;
+    z-index: 4;
+    right: 4.2%;
+    bottom: 24px;
+    display: flex;
+    gap: 8px;
+}
+
+.small-control {
+    border: 1px solid #8eb5d32d;
+    background: #071323c9;
+    color: #9db9d6;
+    padding: 9px 11px;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.small-control:hover {
+    border-color: #71d5ff88;
+    color: #d9f4ff;
+}
+
+.small-control.active {
+    border-color: #7af0b7;
+    color: #7af0b7;
+}
+
+/* =================================
+   R9 — EXPLORATION SIDE CONTROLS
+   After BEGIN EXPLORATION ONLY (body.exploring — never on the home
+   screen): the RESET VIEW / ORBITS / LABELS buttons stack in a
+   vertical column directly UNDER the floating GALLERY button, with
+   the SAME width, padding, colors and glow as the gallery button, so
+   the whole column reads as one control panel. JS sets the exact
+   top offset + width from the gallery button's box.
+   ================================= */
+
+body.exploring .bottom-right {
+    right: auto;
+    left: 4.2%;
+    bottom: auto;
+    top: 262px;               /* fallback — JS positions it exactly */
+    width: 220px;             /* fallback — JS copies the gallery width */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+body.exploring .bottom-right .small-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 20px;
+    border: 1px solid rgba(125, 200, 255, .55);
+    background:
+        linear-gradient(150deg, rgba(10, 32, 56, .88), rgba(5, 15, 30, .88));
+    color: #bfe3ff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 22px rgba(80, 170, 255, .25),
+        inset 0 0 16px rgba(110, 190, 255, .12);
+    text-shadow: 0 0 12px rgba(140, 200, 255, .55);
+    transition: .25s;
+    animation: galleryGlow 2.8s ease-in-out infinite;
+}
+
+body.exploring .bottom-right .small-control:hover {
+    border-color: #8ed0ff;
+    color: #f2faff;
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 34px rgba(90, 175, 255, .45),
+        inset 0 0 20px rgba(110, 190, 255, .2);
+}
+
+/* Keep the green toggle indicator working (labels ON) but subtler. */
+body.exploring .bottom-right .small-control.active {
+    border-color: rgba(122, 240, 183, .65);
+    color: #7af0b7;
+}
+
+/* =================================
+   R11 — VEHICLE EXPERIENCE LAYOUT
+   Inside the vehicle experience (equipment standing on the Moon/Mars
+   surface) the RESET VIEW / ORBITS / LABELS column is HIDDEN COMPLETELY:
+   the user wants a clean cinematic view with nothing floating over the
+   equipment — and nothing appearing behind Echo either. The GALLERY
+   button is hidden by main.js. With the column gone, Echo no longer
+   dives under it: inside the vehicle view she is raised back up and
+   sits VERTICALLY CENTERED on the screen (top 50% + a negative margin
+   of half the widget height ≈ 510px / 2). Exiting the vehicle removes
+   body.in-vehicle and everything returns to its normal spot. The HOME
+   screen is untouched.
+   ================================= */
+
+body.in-vehicle .bottom-right {
+    display: none;
+}
+
+body.in-vehicle .echo-widget {
+    top: 50%;
+    margin-top: -256px;      /* ≈ half of the ~511px widget → ف النص (vertically centered) */
+}
+
+/* =================================
+   SURFACE MODE (kept for FP)
+   ================================= */
+
+.surface-overlay {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    pointer-events: none;
+}
+
+.surface-top {
+    position: absolute;
+    top: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 16px;
+    background: #061322c9;
+    border: 1px solid #8bc9ed35;
+    color: #a9c9e4;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.surface-dot {
+    background: #7af0b7;
+    box-shadow: 0 0 10px #7af0b7;
+}
+
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    opacity: .6;
+}
+
+.crosshair::before,
+.crosshair::after {
+    content: "";
+    position: absolute;
+    background: #a5e6ff;
+}
+
+.crosshair::before {
+    width: 1px;
+    height: 18px;
+    left: 8px;
+}
+
+.crosshair::after {
+    height: 1px;
+    width: 18px;
+    top: 8px;
+}
+
+.surface-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    padding: 12px 17px;
+    background: #061322d9;
+    border: 1px solid #8bc9ed35;
+}
+
+.surface-bottom div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.surface-bottom strong {
+    font-family: Orbitron, sans-serif;
+    font-size: 10px;
+    color: #dff5ff;
+}
+
+.surface-bottom span {
+    font-family: Orbitron, sans-serif;
+    font-size: 7px;
+    color: #6f91ad;
+}
+
+.exit-button {
+    pointer-events: auto;
+    border: 1px solid #79c8ed55;
+    background: #11263a;
+    color: #bfeaff;
+    padding: 10px 12px;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* SURFACE INTRO CARD */
+
+.surface-start {
+    pointer-events: auto;
+    position: absolute;
+    inset: 0;
+    background: #02071180;
+    display: grid;
+    place-items: center;
+}
+
+.surface-start-card {
+    width: min(390px, 90vw);
+    padding: 30px;
+    background: #071426ed;
+    border: 1px solid #7acbf044;
+    box-shadow: 0 20px 70px #0009;
+    text-align: center;
+}
+
+.surface-start-card h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: 22px;
+    margin: 16px 0 10px;
+}
+
+.surface-start-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #9bb0c8;
+    margin-bottom: 22px;
+}
+
+.surface-start-card .primary-button {
+    width: 100%;
+}
+
+.surface-start-card small {
+    display: block;
+    color: #7187a1;
+    font-size: 9px;
+    margin-top: 15px;
+}
+
+/* =================================
+   DOTS LABELS
+   ================================= */
+
+.labels-layer {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.vehicle-label {
+    position: absolute;
+    transform: translate(-50%, -130%);
+    padding: 4px 8px;
+    background: rgba(6,15,28,.85);
+    border: 1px solid #7af0b7aa;
+    color: #cdeeff;
+    font-family: Orbitron, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .2s ease;
+    pointer-events: none;
+}
+
+.vehicle-label.visible {
+    opacity: 1;
+}
+
+.vehicle-label::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 5px;
+    background: #7af0b7;
+}
+
+/* =================================
+   LOADING SCREEN
+   ================================= */
+
+.loading-screen {
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+    background: #030711;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: opacity .7s, visibility .7s;
+}
+
+.loading-screen.done {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-orbit {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #6ecfff55;
+    border-radius: 50%;
+    position: relative;
+    animation: spin 1.5s linear infinite;
+}
+
+.loader-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #6ecfff33;
+    border-radius: 50%;
+}
+
+.loader-orbit span {
+    position: absolute;
+    top: -3px;
+    left: 18px;
+    width: 7px;
+    height: 7px;
+    background: #75dfff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #75dfff;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-screen h3 {
+    font-family: Orbitron, sans-serif;
+    font-size: 10px;
+    color: #d4eaff;
+    margin-top: 12px;
+}
+
+.loading-screen p {
+    font-size: 10px;
+    color: #7189a8;
+}
+
+.loading-track {
+    width: 190px;
+    height: 2px;
+    background: #15243a;
+}
+
+#loading-progress {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #66d5ff;
+    box-shadow: 0 0 12px #66d5ff;
+    transition: width .3s;
+}
+
+/* =================================
+   HELP
+   ================================= */
+
+.help-modal {
+    position: absolute;
+    z-index: 40;
+    inset: 0;
+    background: #020711d9;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.help-card {
+    position: relative;
+    width: min(440px, 90vw);
+    padding: 32px;
+    background: #091629;
+    border: 1px solid #76c8f344;
+    box-shadow: 0 20px 80px #000b;
+}
+
+.help-card h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: 22px;
+    margin: 13px 0 25px;
+}
+
+.help-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 0;
+    border-top: 1px solid #8bb4d21c;
+    font-size: 11px;
+    color: #a9bdd3;
+}
+
+.help-row kbd {
+    min-width: 105px;
+    text-align: center;
+}
+
+/* =================================
+   TOAST
+   ================================= */
+
+.toast {
+    position: absolute;
+    z-index: 50;
+    left: 50%;
+    bottom: 75px;
+    transform: translate(-50%, 12px);
+    opacity: 0;
+    padding: 10px 16px;
+    border: 1px solid #77cfff44;
+    background: #071424;
+    color: #c9e8ff;
+    font-family: Orbitron, sans-serif;
+    font-size: 9px;
+    transition: .25s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* =================================
+   RESPONSIVE
+   ================================= */
+
+@media(max-width: 760px) {
+
+    .topbar {
+        height: 62px;
+        padding: 0 17px;
+    }
+
+    .top-center { display: none; }
+
+    .intro {
+        left: 7%;
+        top: 28%;
+        max-width: 85%;
+    }
+
+    .intro h1 {
+        font-size: clamp(37px, 11vw, 58px);
+    }
+
+    .intro p { font-size: 11px; }
+    .intro-hint { font-size: 6px; }
+
+    .planet-panel,
+    .vehicle-panel {
+        right: 12px;
+        top: auto;
+        bottom: 75px;
+        transform: none;
+        width: min(310px, calc(100vw - 24px));
+        padding: 20px;
+        max-height: 62vh;
+        overflow: auto;
+    }
+
+    /* Echo widget — a bit lower, bigger (R7). */
+    .echo-widget {
+        left: 12px;
+        top: 84px;
+        width: 224px;
+        gap: 20px;
+    }
+
+    .echo-stage { height: 210px; }
+    .echo-caption { font-size: 10px; height: 58px; }
+    .echo-controls button { padding: 6px 8px; font-size: 6.5px; }
+    .echo-bubble-head em { max-width: 88px; }
+
+    /* R7: floating gallery button (exploration state) sits under the
+       mission clock; width is copied from the clock box by JS. */
+    .gallery-button {
+        top: 128px;
+        left: 14px;
+        padding: 10px 14px;
+        font-size: 8.5px;
+        letter-spacing: 1.8px;
+    }
+
+    /* R11: on small screens Echo keeps her safe high spot inside the
+       vehicle experience (vertically centering her there would collide
+       with the vehicle panel, which covers the lower half of a narrow
+       screen) — the button column is hidden anyway. */
+    body.in-vehicle .echo-widget { top: 84px; margin-top: 0; }
+
+    .gallery-tabs { top: 78px; }
+    .gallery-tabs button { padding: 8px 18px; font-size: 9px; }
+    .gallery-arrow { width: 44px; height: 44px; font-size: 22px; }
+    .gallery-arrow.left { left: 10px; }
+    .gallery-arrow.right { right: 10px; }
+    .gallery-info { bottom: 13%; }
+    .gallery-name { font-size: 14px; }
+    .gallery-close { top: 74px; }
+
+    .planet-panel h2,
+    .vehicle-panel h2 { font-size: 22px; }
+
+    .scene-label { bottom: 18%; }
+
+    .bottom-left {
+        left: 14px;
+        bottom: 15px;
+    }
+
+    .control-hint { display: none; }
+
+    .bottom-right {
+        right: 14px;
+        bottom: 12px;
+    }
+
+    .small-control { padding: 8px; }
+    .small-control span { display: none; }
+
+    .hud-top-left { top: 70px; padding: 8px 10px; }
+    .hud-value { font-size: 11px; }
+    .hud-bottom { display: none; }
+
+    .surface-top {
+        top: 72px;
+        font-size: 7px;
+    }
+
+    .surface-bottom {
+        bottom: 12px;
+        gap: 12px;
+        padding: 9px;
+    }
+
+    .surface-bottom strong { font-size: 8px; }
+    .surface-bottom span { font-size: 6px; }
+    .exit-button { font-size: 7px; padding: 8px; }
+
+    .help-card { padding: 25px 20px; }
+
+    .brand strong { font-size: 11px; }
+    .brand small { font-size: 7px; }
+
+    /* R9: stacked exploration controls on small screens — same look,
+       tighter paddings, and the text labels stay VISIBLE (the whole
+       point of the column is that the buttons can be read). */
+    body.exploring .bottom-right {
+        left: 14px;
+        gap: 8px;
+    }
+
+    body.exploring .bottom-right .small-control {
+        padding: 10px 14px;
+        font-size: 8.5px;
+        letter-spacing: 1.8px;
+    }
+
+    body.exploring .bottom-right .small-control span {
+        display: inline;
+    }
+}
