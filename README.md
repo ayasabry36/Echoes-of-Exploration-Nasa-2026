@@ -1,162 +1,172 @@
-# Echoes of Exploration
+# 🚀 Echoes of Exploration — NASA Space Apps 2026
 
-**An interactive 3D journey through the Solar System — and onto the real landing sites of the Moon and Mars.**
+[![Three.js](https://img.shields.io/badge/Three.js-0.170.0-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![HTML5](https://img.shields.io/badge/HTML5-ES%20Modules-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![WebGL](https://img.shields.io/badge/WebGL-3D%20Interactive-990000)](https://get.webgl.org/)
+[![Demo](https://img.shields.io/badge/🎥%20Demo%20Video-Google%20Drive-4285F4?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1IwVjk6pmwOdfqz9Lxo5Vr3ocUgQiGZXW/view?usp=sharing)
 
-Fly through a stylized Solar System, click any planet to inspect it, then visit actual mission landing sites marked on the surface of the Moon and Mars. Every site opens a cinematic close-up where the real spacecraft stands on its native terrain, while **Echo**, a 3D narrator, tells the mission's story in her own voice.
+> **An interactive 3D journey through the Solar System — and onto the real landing sites of the Moon and Mars.**
 
-Built with plain HTML, CSS and JavaScript on top of **Three.js**. No frameworks, no build step — the whole experience runs from any static file server.
+Fly through a stylized 3D Solar System, inspect celestial worlds, explore **19 real human and robotic missions** at their exact landing coordinates on the Moon and Mars, and listen as **Echo**, an animated 3D storyteller, narrates each spacecraft's story in her own voice.
 
-| | |
-| --- | --- |
-| **Current build** | R11 |
-| **Vehicles** | 19 missions — 9 on Mars, 10 on the Moon |
-| **Stack** | HTML / CSS / JavaScript / Three.js (ES Modules) |
-| **Requirements** | Any local static server (no `file://`), a WebGL-capable browser |
+Built with plain **HTML, CSS, and Vanilla JavaScript (ES Modules)** on top of **Three.js** — zero frameworks, zero build steps, and fully runnable from any local static server.
 
----
-
-## What's New in R11
-
-### 1. A completely clean vehicle view — no buttons at all
-
-Inside the vehicle experience (watching a spacecraft on the Moon or Mars surface), the **RESET VIEW / ORBITS / LABELS** buttons are now **hidden entirely**. Nothing floats over the equipment and nothing appears behind Echo — the scene is purely cinematic: the vehicle, its terrain, and Echo.
-
-The **GALLERY** button stays hidden here as well, exactly as in previous builds.
-
-Exiting a vehicle restores **precisely** the layout you came from:
-
-- Entered from the **home screen** → the docked GALLERY button returns beside RESET VIEW in the bottom-right corner.
-- Entered after **BEGIN EXPLORATION** → the GALLERY button returns to its top-left position and the RESET VIEW / ORBITS / LABELS column reappears beneath it, unchanged.
-
-**The home screen itself is untouched.**
-
-### 2. Echo is back up — vertically centered
-
-In previous builds Echo sat low to avoid overlapping the button column. With the buttons gone, she is **raised back up and sits vertically centered** on the left side of the screen, no longer squeezed to the bottom. On smaller screens she stays in a safe position above the instrument panel, and after leaving the vehicle she returns to her normal placement automatically.
-
-### 3. Files changed in R11
-
-| File | Change |
-| --- | --- |
-| `css/style.css` | New R11 block: hides the control column inside the vehicle view and re-centers Echo. |
-| `js/main.js` | Vehicle-view logic: instead of forcing the button column to appear, it now hides it completely (along with the GALLERY button) and restores the previous layout on exit. |
-| `js/config.js` | Build version bumped to `R11`. |
-| `index.html` | Stylesheet and script URLs carry `?v=R11`. |
-
-All other files — `js/echo.js`, `js/stories.js`, every file under `Data/` and `vendor/` — are unchanged in this build.
+🎥 **Watch the Demo Video:** [Echoes of Exploration Demo (Google Drive)](https://drive.google.com/file/d/1IwVjk6pmwOdfqz9Lxo5Vr3ocUgQiGZXW/view?usp=sharing)
 
 ---
 
-## Version History
+## 📋 Table of Contents
 
-- **R11** — Clean vehicle view (buttons fully hidden) + Echo re-centered.
-- **R10** — Gallery framing: the whole fleet raised slightly in the frame (`baseLift: 0.14`) so nothing is cut off at the bottom, with Yutu 2 — the highest-sitting model — lowered individually (`galleryLift: -0.10`). Phoenix is now kept upright **by code**: pose storage bumped to v5, every pose saved by older builds purged on startup, and all vehicle GLB URLs re-fetched with a build version (`?v=R11`) so a stale cached model can never return flipped.
-- **R9** — The flipped-equipment fix, done properly: Yutu 2, Apollo 15 LRV and Phoenix now ship as **pre-upright GLB files** (the upright rotation is baked into the model files themselves), and the old code-side rotation was removed so it can no longer roll the corrected models over.
-- **R8 and earlier** — Control column docked under the GALLERY button after BEGIN EXPLORATION, gallery organization with MARS / MOON tabs, the Echo narrator, and real landing-site markers.
-
----
-
-## Installation
-
-R11 is a drop-in update built on top of R9/R10. Copy the four files over your existing project — same places, replacing the old ones:
-
-| Included file | Destination in your project |
-| --- | --- |
-| `index.html` | `index.html` (project root) |
-| `css/style.css` | `css/style.css` |
-| `js/main.js` | `js/main.js` |
-| `js/config.js` | `js/config.js` |
-
-Notes:
-
-- `js/echo.js`, `js/stories.js`, all model/photo files under `Data/` and the Three.js library under `vendor/three/` are **not included** in this update and were **not changed** — keep your existing copies.
-- R11 builds on top of R9/R10; make sure those are installed first.
-
-### After installing
-
-Perform **one hard refresh** (`Ctrl + F5`). On success, the browser console opens with the banner:
-
-```
-ECHOES OF EXPLORATION — UPDATE R11
-```
-
-If a red "update incomplete" warning appears, an old file is still cached — re-check the table above and hard-refresh again.
+- [Key Features](#-key-features)
+- [Missions & Fleet (19 Spacecraft)](#-missions--fleet-19-spacecraft)
+- [Echo — The 3D Narrator](#-echo--the-3d-narrator)
+- [Controls & Navigation](#-controls--navigation)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
-## Getting Started
+## ✨ Key Features
 
-The site uses ES Modules, so it must be served over HTTP — opening `index.html` directly from disk (`file://`) will not work.
+- **Interactive 3D Solar System**: Orbit around the **Sun**, **Earth**, **Moon**, and **Mars** inside a 6,500-star skybox with cosmic dust, toggleable orbit rings, and a live telemetry HUD (Mission Elapsed Clock since Apollo 11, velocity, and altitude).
+- **Real Landing Site Coordinates**: All 19 missions are plotted on the 3D globes of the Moon and Mars at their actual planetary latitude and longitude coordinates.
+- **Cinematic Vehicle Experience**: Click any glowing landing-site marker to fly down to the surface, inspect the 3D `.glb` spacecraft on native terrain, view real vehicle & landing-site photography, and read telemetry (Agency, Launch/Landing Year, Sols, Distance Traveled, Surface Temperature).
+- **3D Fleet Gallery**: Browse all 19 vehicles organized under **MARS** and **MOON** tabs in a dedicated 3D space showcase, and jump straight to any mission site.
+- **First-Person Surface Exploration**: Step onto planetary surfaces in first-person mode using `WASD` movement and pointer-lock mouse look.
+- **Zero-Backend, Offline-Ready**: Runs completely client-side with local `.glb` models, textures, and bundled Three.js modules (`setup-libs.ps1`).
 
+---
+
+## 🛰️ Missions & Fleet (19 Spacecraft)
+
+### 🔴 Mars (9 Missions)
+
+| Mission | Type | Agency | Landed | Landing Site |
+|---|---|---|---|---|
+| **Mars 3 Lander** | Lander | USSR | 1971 | Ptolemaeus Crater (`-45.00°`, `202.00°`) |
+| **Viking 1 Lander** | Lander | NASA / JPL | 1976 | Chryse Planitia (`22.70°`, `311.80°`) |
+| **Mars Pathfinder** | Lander | NASA / JPL | 1997 | Ares Vallis (`19.13°`, `326.78°`) |
+| **Opportunity Rover** | Rover | NASA / JPL | 2004 | Meridiani Planum (`-1.95°`, `354.47°`) |
+| **Phoenix Lander** | Lander | NASA / JPL | 2008 | Vastitas Borealis (`68.22°`, `234.25°`) |
+| **Curiosity Rover** | Rover | NASA / JPL | 2012 | Gale Crater (`-4.59°`, `137.44°`) |
+| **InSight Lander** | Lander | NASA / JPL | 2018 | Elysium Planitia (`4.50°`, `135.62°`) |
+| **Perseverance Rover** | Rover | NASA / JPL | 2021 | Jezero Crater (`18.44°`, `77.45°`) |
+| **Ingenuity Helicopter** | Helicopter | NASA / JPL | 2021 | Jezero Crater (`18.45°`, `77.45°`) |
+
+### 🌕 Moon (10 Missions)
+
+| Mission | Type | Agency | Landed | Landing Site |
+|---|---|---|---|---|
+| **Surveyor 3** | Lander | NASA / JPL | 1967 | Oceanus Procellarum (`-2.95°`, `336.66°`) |
+| **Apollo Lunar Module (Apollo 11)** | Crewed Lander | NASA | 1969 | Mare Tranquillitatis (`0.67°`, `23.47°`) |
+| **Lunokhod 1** | Rover | USSR | 1970 | Mare Imbrium (`38.33°`, `335.37°`) |
+| **Apollo 15 Lunar Rover** | Crewed Rover | NASA | 1971 | Hadley-Apennine (`26.13°`, `3.63°`) |
+| **Yutu 2 Rover** | Rover | CNSA | 2019 | Von Karman Crater (`-45.46°`, `177.60°`) |
+| **Pragyan Rover** | Rover | ISRO | 2023 | Lunar South Polar Region (`-69.37°`, `32.32°`) |
+| **SLIM Lander** | Lander | JAXA | 2024 | Shioli Crater (`-13.31°`, `25.23°`) |
+| **Odysseus (IM-1)** | Lander | Intuitive Machines | 2024 | Malapert-A Region (`-80.13°`, `1.44°`) |
+| **Chang'e 6 Lander** | Sample Return Lander | CNSA | 2024 | Apollo Crater (`-41.63°`, `206.02°`) |
+| **Blue Ghost M1** | Lander | Firefly Aerospace | 2025 | Mare Crisium (`18.56°`, `61.81°`) |
+
+---
+
+## 🤖 Echo — The 3D Narrator
+
+Inside every landing-site experience, **Echo (Beacon-77)** (`js/echo.js`, `Data/Echo/echo.glb`) appears in her own transparent WebGL widget on the left of the screen:
+
+- **Voice Narration**: Uses the browser's built-in **Web Speech API (`speechSynthesis`)** to narrate each mission's story (`js/stories.js`) without any external API keys or backend server.
+- **Mood-Driven Animation**: Dynamically changes facial/screen expressions (`neutral`, `happy`, `excited`, `sad`, `curious`, `sleepy`, `alert`) per sentence alongside synchronized rising captions.
+- **Planet-Adaptive Theme**: Switches automatically between **warm beacon orange** on Mars and **silver & blue** on the Moon, with mute/unmute controls.
+
+---
+
+## 🎮 Controls & Navigation
+
+| Input / Control | Action |
+|---|---|
+| **Left-drag** | Orbit camera around the scene |
+| **Scroll wheel** | Zoom in / out |
+| **Right-drag** | Pan camera |
+| **Click a planet** | Open the Celestial Body info panel |
+| **Click a glowing marker** | Fly to that spacecraft's landing site |
+| **`GALLERY`** | Browse all 19 vehicles (`MARS` / `MOON` tabs, `‹` `›` arrows, click to visit) |
+| **`RESET VIEW` / `ORBITS` / `LABELS`** | Reset camera, toggle orbit rings, or toggle vehicle labels |
+| **`Q` / `E` & `Z` / `C`** *(vehicle view)* | Adjust vehicle roll / pitch (`R` resets to default pose) |
+| **`W` `A` `S` `D` + Mouse** *(surface mode)* | First-person surface exploration |
+| **`ESC`** | Close overlay / return from vehicle or surface mode |
+
+---
+
+## ⚙️ Getting Started
+
+Because the project uses native **ES Modules**, it must be served over HTTP (opening `index.html` via `file://` is blocked by browser CORS policies).
+
+### 1. Clone the Repository
 ```bash
-# From inside the project folder
+git clone https://github.com/ayasabry36/Echoes-of-Exploration-Nasa-2026.git
+cd Echoes-of-Exploration-Nasa-2026
+```
+
+### 2. (Optional) Ensure Local Three.js Dependencies
+Three.js `0.170.0` is included under `vendor/three/`. If you ever need to re-download the local vendor files on Windows PowerShell:
+```powershell
+.\setup-libs.ps1
+```
+
+### 3. Start a Local Static Server
+```bash
 python -m http.server 8000
-# then open http://localhost:8000
 ```
+*(Or use `py -m http.server 8000`, `npx serve`, or the VS Code Live Server extension.)*
 
-Any equivalent works too — `npx serve`, or the Live Server extension in VS Code.
+### 4. Open in Browser
+Navigate to **`http://localhost:8000`** in any WebGL-capable browser.
 
 ---
 
-## Controls
+## 📂 Project Structure
 
-| Input | Action |
-| --- | --- |
-| Left-drag | Orbit the camera |
-| Mouse wheel | Zoom in / out |
-| Right-drag | Pan |
-| Click a planet | Open its info panel |
-| Click a glowing marker | Open the vehicle experience at that landing site |
-| `GALLERY` | Browse the full fleet (MARS / MOON tabs, `‹` `›` arrows, click a vehicle to enter) |
-| `RESET VIEW` | Restore the default camera |
-| `ORBITS` | Toggle planet orbit lines |
-| `LABELS` | Toggle vehicle name labels |
-| **Inside the vehicle view** | **No buttons are shown at all** — a clean cinematic view, Echo vertically centered on the left |
-| `Q` / `E` (vehicle view) | Roll the vehicle ±90° |
-| `Z` / `C` (vehicle view) | Pitch the vehicle ±90° |
-| `R` (vehicle view) | Restore the vehicle's configured pose |
-| Surface exploration | `W` `A` `S` `D` to move, mouse to look around (pointer lock) |
-| `ESC` | Go back / close any open overlay (lightbox → gallery → surface → vehicle) |
-
----
-
-## Project Structure
-
-```
-├── index.html            ← Single-page interface (all UI lives here)
+```text
+Echoes of Exploration Nasa 2026/
+├── index.html                  # Main single-page UI, HUD, panels, modals & importmap
 ├── css/
-│   └── style.css         ← All styling
+│   └── style.css               # Complete styling, HUD, gallery & vehicle-view layout
 ├── js/
-│   ├── config.js         ← Everything configurable: planets, vehicles,
-│   │                        camera, gallery framing, build version
-│   ├── main.js           ← Three.js scene logic + all UI behavior
-│   ├── echo.js           ← The Echo narrator (animated 3D character)
-│   └── stories.js        ← Mission story texts that Echo narrates
-├── Data/                 ← GLB models, photos, textures (not in the update)
-│   ├── Sun / Earth / Moon 3D / Mars 3D
-│   ├── Echo/echo.glb     ← Echo's own model
-│   ├── Moon/<vehicle>/…  and  Mars/<vehicle>/…
-│   └── Textures/         ← Lunar and Martian ground textures
-└── vendor/three/         ← Three.js library (required, not in the update)
+│   ├── config.js               # Build R11 config: celestial bodies, 19 vehicles, coordinates & camera
+│   ├── main.js                 # Three.js scene graph, orbital navigation, gallery & UI logic
+│   ├── echo.js                 # Echo 3D WebGL narrator widget & Web Speech API integration
+│   └── stories.js              # Per-mission spoken story segments & emotion tags
+├── Data/
+│   ├── Sun/                    # Sun 3D GLB model
+│   ├── Earth/                  # Earth 3D GLB model
+│   ├── Moon/                   # Moon 3D model + 10 lunar vehicle GLBs & photos
+│   ├── Mars/                   # Mars 3D model + 9 Martian vehicle GLBs & photos
+│   ├── Echo/                   # echo.glb 3D narrator character
+│   ├── Textures/               # 8K starfield, Milky Way, lunar & Martian surface textures
+│   └── ss_skybox/              # Solar system cubemap skybox textures
+├── vendor/three/               # Local Three.js (v0.170.0) & addons (OrbitControls, GLTFLoader)
+├── setup-libs.ps1              # PowerShell script to download local Three.js dependencies
+└── README.md
 ```
 
 ---
 
-## Troubleshooting
+## 🛠️ Tech Stack
 
-| Symptom | Cause & fix |
-| --- | --- |
-| Buttons appear inside the vehicle view | A stale `css/style.css` or `js/main.js` — copy the R11 files and hard-refresh (`Ctrl + F5`). |
-| A model is flipped or lying down | Hard-refresh. Model URLs carry the build version (`?v=R11`), so the first load after updating fetches the corrected files automatically. |
-| A vehicle still sits at a strange angle | Press `R` inside the vehicle view — it restores the pose fixed in the configuration. |
-| Red warning panel about an incomplete update | The browser is running old files — re-check the installation table and hard-refresh. |
-| A vehicle is missing from the gallery | Open the browser console and look for `[vehicle] MODEL FAILED` — the corresponding GLB is missing from `Data/`. |
-| Nothing loads at all when opened from disk | The site needs a local server (see "Getting Started" above). |
+- **3D Engine**: Three.js (`v0.170.0`, `OrbitControls`, `GLTFLoader`, `BufferGeometryUtils`)
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES Modules)
+- **Voice Narration**: Browser Web Speech API (`window.speechSynthesis`)
+- **3D Assets**: Binary glTF (`.glb`) models & 8K planetary/skybox textures
 
 ---
 
-## Technical Notes
+## 🔧 Troubleshooting
 
-- **Cache versioning.** The build version is appended to stylesheet, script and model URLs (`?v=R11`). When the version is bumped, browsers treat every asset as new and fetch fresh copies — this is how flipped or stale models are prevented without asking users to clear their cache manually.
-- **Pose persistence.** Manual pose adjustments inside the vehicle view are stored per vehicle (storage key versioned, currently v5). Builds purge pose data saved by older versions on startup, guaranteeing the corrected, code-enforced orientations.
-- **Local-first.** All assets are served from the project itself; there is no dependency on external CDNs except optional decoder fallbacks for Draco / Meshopt / KTX2 compressed models.
+| Symptom | Fix |
+|---|---|
+| Blank screen when opening `index.html` directly | Serve the folder over HTTP (`python -m http.server 8000`) instead of `file://`. |
+| Stale UI or red "update incomplete" banner | Perform a hard refresh (`Ctrl + F5`) to clear cached JS/CSS assets (`?v=R11`). |
+| Vehicle pose looks rotated from an older session | Press `R` inside the vehicle view to restore the default pose configured in `js/config.js`. |
+| Echo's voice doesn't play | Check browser sound/autoplay settings or unmute Echo in the narrator widget (captions always display regardless). |
