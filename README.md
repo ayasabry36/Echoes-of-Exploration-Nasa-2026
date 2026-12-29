@@ -12,8 +12,9 @@ Fly through a stylized 3D Solar System, inspect celestial worlds, explore **19 r
 Built with plain **HTML, CSS, and Vanilla JavaScript (ES Modules)** on top of **Three.js** — zero frameworks, zero build steps, and fully runnable from any local static server.
 
 🎥 **Watch the Demo Video:** [Echoes of Exploration Demo (Google Drive)](https://drive.google.com/file/d/1IwVjk6pmwOdfqz9Lxo5Vr3ocUgQiGZXW/view?usp=sharing)
-[
-🚀 **Live Website:** (https://echoes-of-exploration-nasa-2026.vercel.app/))](https://echoes-of-exploration-nasa-2026.vercel.app/)
+
+🚀 **Live Website:** [echoes-of-exploration-nasa-2026.vercel.app](https://echoes-of-exploration-nasa-2026.vercel.app/)
+
 
 
 ---
